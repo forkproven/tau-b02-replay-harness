@@ -1,0 +1,78 @@
+
+Temporal normalization of G specification reached fixpoint after 0 steps, yielding the result: 
+(i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0)
+
+o0[0] := T
+u[0]  := F
+o0[1] := F
+u[1]  := always o26[t]:bv[24] = { 3 }:bv[24]
+
+Temporal normalization of G specification reached fixpoint after 0 steps, yielding the result: 
+o26[t]:bv[24] = { 3 }:bv[24]
+
+Updated specification (135 chars): always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 3 }:bv[24])
+
+o0[2]  := T
+o26[2] := 3
+u[2]   := F
+o0[3]  := F
+o26[3] := 3
+u[3]   := always (o27[t]:bv[24] = { 9 }:bv[24] && o26[t]:bv[24] = { 7 }:bv[24])
+
+Temporal normalization of G specification reached fixpoint after 0 steps, yielding the result: 
+o27[t]:bv[24] = { 9 }:bv[24]
+
+Updated specification (167 chars): always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 7 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])
+
+o0[4]  := T
+o26[4] := 7
+o27[4] := 9
+u[4]   := F
+o0[5]  := F
+o26[5] := 7
+o27[5] := 9
+u[5]   := always (o27[t]:bv[24] = { 9 }:bv[24] && o26[t]:bv[24] = { 8 }:bv[24])
+Updated specification (167 chars): always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 8 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])
+
+o0[6]  := F
+o26[6] := 8
+o27[6] := 9
+u[6]   := always o26[t]:bv[24] = { 3 }:bv[24]
+Updated specification (167 chars): always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 3 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])
+
+o0[7]  := F
+o26[7] := 3
+o27[7] := 9
+u[7]   := always (o27[t]:bv[24] = { 9 }:bv[24] && o26[t]:bv[24] = { 7 }:bv[24])
+Updated specification (167 chars): always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 7 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])
+
+o0[8]  := T
+o26[8] := 7
+o27[8] := 9
+u[8]   := F
+o0[9]  := F
+o26[9] := 7
+o27[9] := 9
+u[9]   := always o26[t]:bv[24] = 0
+Updated specification (156 chars): always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = 0 && o27[t]:bv[24] = { 9 }:bv[24])
+
+o0[10]  := F
+o26[10] := 0
+o27[10] := 9
+u[10]   := always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24])
+Updated specification (272 chars): always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o27[t]:bv[24] = { 9 }:bv[24]) && (always (i1[t]:bv[24] != { 1 }:bv[24] && o26[t]:bv[24] = 0) || always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24]))
+
+o0[11]  := T
+o26[11] := 1
+o27[11] := 9
+u[11]   := F
+o0[12]  := T
+o26[12] := 0
+o27[12] := 9
+u[12]   := F
+LIVE: 13 journal entries, kinds=['step', 'revision', 'step', 'revision', 'step', 'revision', 'revision', 'revision', 'step', 'revision', 'revision', 'step', 'step']
+live journal chain verified (hash-linked).
+worker protocol state() keys: ['ok', 'request_id', 'session_healthy', 'spec_revision', 'state_revision', 'time_point']
+REPLAY1: every prefix fingerprint-verified OK
+REPLAY2: per-entry outputs vs journal-recorded results, mismatches: 0
+saved node_test_results.json

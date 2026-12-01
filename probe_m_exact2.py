@@ -1,0 +1,10 @@
+import tau_native; tau_native.load_tau_module()
+import tau as tau
+i = tau.get_interpreter("o1[t]:tau = i1[t]:tau.").unwrap()
+i.update("always (o1[t]:tau = i1[t]:tau' || o1[t]:tau = 0)").unwrap()
+print("before: time", i.time_point, "rev", i.spec_revision, "spec:", i.current_spec())
+req = tau.get_inputs_for_step(i).unwrap()
+print("required:", [(o.name, str(o)) for o in req])
+r = tau.step(i, {o: "0" for o in req})
+print("step value:", r.value)
+print("after:  time", i.time_point, "rev", i.spec_revision, "spec:", i.current_spec())

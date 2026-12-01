@@ -1,0 +1,250 @@
+{
+ "live_records": [
+  {
+   "tag": "init (genesis router)",
+   "entries": 0,
+   "time": 0,
+   "rev": 0,
+   "extra": ""
+  },
+  {
+   "tag": "block1 step {}",
+   "entries": 1,
+   "time": 1,
+   "rev": 0,
+   "extra": "{0: 'T'}"
+  },
+  {
+   "tag": "block2 rev",
+   "entries": 2,
+   "time": 2,
+   "rev": 1,
+   "extra": "ok"
+  },
+  {
+   "tag": "block2 step {}",
+   "entries": 3,
+   "time": 3,
+   "rev": 1,
+   "extra": "{0: 'T', 26: '3'}"
+  },
+  {
+   "tag": "block3 rev",
+   "entries": 4,
+   "time": 4,
+   "rev": 2,
+   "extra": "ok"
+  },
+  {
+   "tag": "block3 step {}",
+   "entries": 5,
+   "time": 5,
+   "rev": 2,
+   "extra": "{0: 'T', 26: '7', 27: '9'}"
+  },
+  {
+   "tag": "block4 rev",
+   "entries": 6,
+   "time": 6,
+   "rev": 3,
+   "extra": "ok"
+  },
+  {
+   "tag": "block4 rev",
+   "entries": 7,
+   "time": 7,
+   "rev": 4,
+   "extra": "ok"
+  },
+  {
+   "tag": "block4 rev",
+   "entries": 8,
+   "time": 8,
+   "rev": 5,
+   "extra": "ok"
+  },
+  {
+   "tag": "block4 step {}",
+   "entries": 9,
+   "time": 9,
+   "rev": 5,
+   "extra": "{0: 'T', 26: '7', 27: '9'}"
+  },
+  {
+   "tag": "block5 rev",
+   "entries": 10,
+   "time": 10,
+   "rev": 6,
+   "extra": "ok"
+  },
+  {
+   "tag": "block5 rev",
+   "entries": 11,
+   "time": 11,
+   "rev": 7,
+   "extra": "ok"
+  },
+  {
+   "tag": "block6 step {'i1': '1'}",
+   "entries": 12,
+   "time": 12,
+   "rev": 7,
+   "extra": "{0: 'T', 26: '1', 27: '9'}"
+  },
+  {
+   "tag": "block6 step {'i1': '2'}",
+   "entries": 13,
+   "time": 13,
+   "rev": 7,
+   "extra": "{0: 'T', 26: '0', 27: '9'}"
+  }
+ ],
+ "replay_records": [
+  {
+   "tag": "init (genesis router)",
+   "spec_sha": "8697fadcd2fc7d86",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0))"
+  },
+  {
+   "tag": "entry seq=1 step",
+   "spec_sha": "8697fadcd2fc7d86",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0))"
+  },
+  {
+   "tag": "entry seq=2 revision",
+   "spec_sha": "840b3f2f176e9b4f",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 3 }:bv[24])"
+  },
+  {
+   "tag": "entry seq=3 step",
+   "spec_sha": "840b3f2f176e9b4f",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 3 }:bv[24])"
+  },
+  {
+   "tag": "entry seq=4 revision",
+   "spec_sha": "e67271061e6733d0",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 7 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])"
+  },
+  {
+   "tag": "entry seq=5 step",
+   "spec_sha": "e67271061e6733d0",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 7 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])"
+  },
+  {
+   "tag": "entry seq=6 revision",
+   "spec_sha": "37cb991fe36731ea",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 8 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])"
+  },
+  {
+   "tag": "entry seq=7 revision",
+   "spec_sha": "155bfca7a423ca5b",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 3 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])"
+  },
+  {
+   "tag": "entry seq=8 revision",
+   "spec_sha": "e67271061e6733d0",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 7 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])"
+  },
+  {
+   "tag": "entry seq=9 step",
+   "spec_sha": "e67271061e6733d0",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = { 7 }:bv[24] && o27[t]:bv[24] = { 9 }:bv[24])"
+  },
+  {
+   "tag": "entry seq=10 revision",
+   "spec_sha": "c3277fd0f1a2e4bd",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o26[t]:bv[24] = 0 && o27[t]:bv[24] = { 9 }:bv[24])"
+  },
+  {
+   "tag": "entry seq=11 revision",
+   "spec_sha": "c916a3fa3532a0fa",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o27[t]:bv[24] = { 9 }:bv[24]) && (always (i1[t]:bv[24] != { 1 }:bv[24] && o26[t]:bv[24] = 0) || always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24]))"
+  },
+  {
+   "tag": "entry seq=12 step",
+   "spec_sha": "c916a3fa3532a0fa",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o27[t]:bv[24] = { 9 }:bv[24]) && (always (i1[t]:bv[24] != { 1 }:bv[24] && o26[t]:bv[24] = 0) || always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24]))"
+  },
+  {
+   "tag": "entry seq=13 step",
+   "spec_sha": "c916a3fa3532a0fa",
+   "spec": "always ((i0[t]:tau = 0 || o0[t]:tau = 0 && u[t]:tau = i0[t]:tau) && (o0[t]:tau' = 0 || i0[t]:tau != 0) && o27[t]:bv[24] = { 9 }:bv[24]) && (always (i1[t]:bv[24] != { 1 }:bv[24] && o26[t]:bv[24] = 0) || always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24]))"
+  }
+ ],
+ "replay_counters": [
+  [
+   1,
+   1,
+   0
+  ],
+  [
+   2,
+   2,
+   1
+  ],
+  [
+   3,
+   3,
+   1
+  ],
+  [
+   4,
+   4,
+   2
+  ],
+  [
+   5,
+   5,
+   2
+  ],
+  [
+   6,
+   6,
+   3
+  ],
+  [
+   7,
+   7,
+   4
+  ],
+  [
+   8,
+   8,
+   5
+  ],
+  [
+   9,
+   9,
+   5
+  ],
+  [
+   10,
+   10,
+   6
+  ],
+  [
+   11,
+   11,
+   7
+  ],
+  [
+   12,
+   12,
+   7
+  ],
+  [
+   13,
+   13,
+   7
+  ]
+ ],
+ "state_keys": [
+  "ok",
+  "request_id",
+  "session_healthy",
+  "spec_revision",
+  "state_revision",
+  "time_point"
+ ],
+ "output_mismatches": []
+}

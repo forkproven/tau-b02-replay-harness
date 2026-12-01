@@ -1,0 +1,88 @@
+
+Temporal normalization of G specification reached fixpoint after 0 steps, yielding the result: 
+o26[t]:bv[24] = 0
+
+Updated specification (131 chars): always (i1[t]:bv[24] != { 1 }:bv[24] && o26[t]:bv[24] = 0) || always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24])
+
+o26[0] := 1
+o26[1] := 0
+o26[2] := 1
+Updated specification (108 chars): always (o26[t]:bv[24] = { 5 }:bv[24] && i1[t]:bv[24] != { 1 }:bv[24]) || always o26[t]:bv[24] = { 5 }:bv[24]
+
+o26[3] := 5
+o26[4] := 5
+
+Temporal normalization of G specification reached fixpoint after 0 steps, yielding the result: 
+o27[t]:bv[24] = { 9 }:bv[24]
+
+
+Temporal normalization of G specification reached fixpoint after 0 steps, yielding the result: 
+o26[t]:bv[24] = { 7 }:bv[24] || o26[t]:bv[24] = { 8 }:bv[24]
+
+o26[0] := 7
+o27[0] := 9
+o26[1] := 7
+o27[1] := 9
+
+Temporal normalization of G specification reached fixpoint after 0 steps, yielding the result: 
+o26[t]:bv[24] = i1[t]:bv[24]
+
+Updated specification (120 chars): always (o26[t]:bv[24] = i1[t]:bv[24] && i1[t]:bv[24] = 0) || always (i1[t]:bv[24]' = o26[t]:bv[24] || o26[t]:bv[24] = 0)
+
+o26[0] := 0
+o26[1] := 0
+=========== CASE P: conditional priority (his acceptance-table case)
+@@P0 initial: always o26=0@@ revision=0 time=0
+always o26[t]:bv[24] = 0
+@@END P0 initial: always o26=0@@
+@@P update accepted: True
+@@P1 after update, BEFORE any step@@ revision=1 time=0
+always (i1[t]:bv[24] != { 1 }:bv[24] && o26[t]:bv[24] = 0) || always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24])
+@@END P1 after update, BEFORE any step@@
+@@P step i1=1 outputs: {'o26': '1'} (prediction: o26=1)
+@@P2 after step i1=1@@ revision=1 time=1
+always (i1[t]:bv[24] != { 1 }:bv[24] && o26[t]:bv[24] = 0) || always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24])
+@@END P2 after step i1=1@@
+@@P step i1=2 outputs: {'o26': '0'} (prediction: o26=0, old restriction survives outside guard)
+@@P3 after step i1=2@@ revision=1 time=2
+always (i1[t]:bv[24] != { 1 }:bv[24] && o26[t]:bv[24] = 0) || always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24])
+@@END P3 after step i1=2@@
+@@P step i1=1 again outputs: {'o26': '1'}
+@@P4 after second step i1=1@@ revision=1 time=3
+always (i1[t]:bv[24] != { 1 }:bv[24] && o26[t]:bv[24] = 0) || always (o26[t]:bv[24] = { 1 }:bv[24] || i1[t]:bv[24] != { 1 }:bv[24])
+@@END P4 after second step i1=1@@
+@@P distinguishing revision accepted: True
+@@P5 after revision o26=5, before step@@ revision=2 time=3
+always (o26[t]:bv[24] = { 5 }:bv[24] && i1[t]:bv[24] != { 1 }:bv[24]) || always o26[t]:bv[24] = { 5 }:bv[24]
+@@END P5 after revision o26=5, before step@@
+@@P step i1=1 outputs: {'o26': '5'}
+@@P step i1=2 outputs: {'o26': '5'}
+@@P6 final@@ revision=2 time=5
+always (o26[t]:bv[24] = { 5 }:bv[24] && i1[t]:bv[24] != { 1 }:bv[24]) || always o26[t]:bv[24] = { 5 }:bv[24]
+@@END P6 final@@
+=========== CASE D: direct disjunction in one unit
+@@D0 initial, before step@@ revision=0 time=0
+always (o27[t]:bv[24] = { 9 }:bv[24] && (o26[t]:bv[24] = { 8 }:bv[24] || o26[t]:bv[24] = { 7 }:bv[24]))
+@@END D0 initial, before step@@
+@@D step1 outputs: {}
+@@D1 after step 1@@ revision=0 time=1
+always (o27[t]:bv[24] = { 9 }:bv[24] && (o26[t]:bv[24] = { 8 }:bv[24] || o26[t]:bv[24] = { 7 }:bv[24]))
+@@END D1 after step 1@@
+@@D step2 outputs: {}
+@@D2 after step 2@@ revision=0 time=2
+always (o27[t]:bv[24] = { 9 }:bv[24] && (o26[t]:bv[24] = { 8 }:bv[24] || o26[t]:bv[24] = { 7 }:bv[24]))
+@@END D2 after step 2@@
+=========== CASE M: IAX-PWR-07 accumulation mirror (bv form)
+@@M update accepted: True
+@@M1 after update, BEFORE any step@@ revision=1 time=0
+always (o26[t]:bv[24] = i1[t]:bv[24] && i1[t]:bv[24] = 0) || always (i1[t]:bv[24]' = o26[t]:bv[24] || o26[t]:bv[24] = 0)
+@@END M1 after update, BEFORE any step@@
+@@M admissible_outputs(10): <tau.result ok errors=0>
+@@M step i1=0 outputs: {'o26': '0'}
+@@M2 after step i1=0@@ revision=1 time=1
+always (o26[t]:bv[24] = i1[t]:bv[24] && i1[t]:bv[24] = 0) || always (i1[t]:bv[24]' = o26[t]:bv[24] || o26[t]:bv[24] = 0)
+@@END M2 after step i1=0@@
+@@M step i1=3 outputs: {'o26': '0'}
+@@M3 after step i1=3@@ revision=1 time=2
+always (o26[t]:bv[24] = i1[t]:bv[24] && i1[t]:bv[24] = 0) || always (i1[t]:bv[24]' = o26[t]:bv[24] || o26[t]:bv[24] = 0)
+@@END M3 after step i1=3@@
